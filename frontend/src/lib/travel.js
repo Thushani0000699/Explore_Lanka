@@ -1,0 +1,4 @@
+export const money = value => new Intl.NumberFormat('en-LK', { style: 'currency', currency: 'LKR', maximumFractionDigits: 0 }).format(value || 0);
+export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+export function filterPackages(items, filters) { return items.filter(p => { const text = `${p.packageName} ${p.destination?.name} ${p.destination?.location}`.toLowerCase(); return (!filters.q || text.includes(filters.q.toLowerCase())) && (!filters.category || p.destination?.category === filters.category) && (!filters.budget || Number(p.price) <= Number(filters.budget)) && (!filters.duration || Number(p.duration) <= Number(filters.duration)); }); }
+export const recordId = r => r.destinationId ?? r.packageId ?? r.offerId ?? r.vehicleId ?? r.scheduleId ?? r.eventId ?? r.activityId ?? r.bookingId ?? r.id;
